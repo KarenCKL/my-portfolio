@@ -3,57 +3,49 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/LanguageContext";
 
 const skills = [
-  // Frontend
   { name: "JavaScript / TypeScript", level: 88, category: "frontend" },
   { name: "React.js / Redux", level: 87, category: "frontend" },
   { name: "HTML5 / CSS3 / SASS", level: 92, category: "frontend" },
   { name: "Bootstrap / jQuery", level: 82, category: "frontend" },
   { name: "Blazor / MudBlazor", level: 72, category: "frontend" },
-  { name: "Figma / UI Design", level: 75, category: "frontend" },
-
-  // Backend
+  { name: "WCAG 2.2 AA / AODA", level: 82, category: "frontend" },
+  { name: "Drupal / SharePoint SPFx", level: 68, category: "frontend" },
   { name: "Node.js / Express.js", level: 80, category: "backend" },
   { name: "C# / .NET", level: 74, category: "backend" },
-  { name: "Spring Boot (Kotlin)", level: 68, category: "backend" },
-  { name: "REST APIs / WebSocket", level: 82, category: "backend" },
-  { name: "Socket.io / WebRTC", level: 70, category: "backend" },
-
-  // Programming Languages
-  { name: "Java", level: 80, category: "  Programming Languages" },
-  { name: "C / C++", level: 76, category: "Programming Languages" },
+  { name: "FastAPI / Python", level: 74, category: "backend" },
+  { name: "Next.js / REST APIs", level: 78, category: "backend" },
+  { name: "Microservices", level: 70, category: "backend" },
+  { name: "Java", level: 80, category: "Programming Languages" },
+  { name: "TypeScript / JavaScript", level: 88, category: "Programming Languages" },
+  { name: "C# / C / C++", level: 76, category: "Programming Languages" },
   { name: "Python", level: 74, category: "Programming Languages" },
-  { name: "BrightScript / XML", level: 68, category: "Programming Languages" },
-  { name: "PHP / Visual Basic", level: 55, category: "Programming Languages" },
-
-  // Databases
+  { name: "BrightScript / Visual Basic", level: 68, category: "Programming Languages" },
+  { name: "PHP", level: 55, category: "Programming Languages" },
   { name: "MySQL / PostgreSQL", level: 78, category: "databases" },
   { name: "MongoDB / Firebase", level: 72, category: "databases" },
   { name: "MS SQL / Entity Framework", level: 65, category: "databases" },
-  { name: "TimescaleDB / Redis", level: 62, category: "databases" },
-
-  // DevOps & Cloud
+  { name: "Qdrant / Vector Search", level: 65, category: "databases" },
+  { name: "Microsoft Azure / Azure AI Foundry", level: 70, category: "devops" },
+  { name: "GitLab CI/CD", level: 70, category: "devops" },
+  { name: "Docker / Kubernetes", level: 68, category: "devops" },
   { name: "Git / GitHub / GitLab", level: 90, category: "devops" },
-  { name: "Docker", level: 70, category: "devops" },
   { name: "Jira / Confluence", level: 80, category: "devops" },
-  { name: "AWS / Azure", level: 52, category: "devops" },
   { name: "SCCM / Hyper-V / VMware", level: 68, category: "devops" },
-  { name: "CI/CD pipelines", level: 65, category: "devops" },
-
-  // AI & Dev Tools
+  { name: "AWS", level: 52, category: "devops" },
+  { name: "Microsoft Agents SDK / Copilot Studio", level: 78, category: "AI" },
+  { name: "RAG / Embeddings / Semantic Search", level: 72, category: "AI" },
+  { name: "Langfuse / Prompt Engineering", level: 70, category: "AI" },
+  { name: "Claude / Gemini / Vercel AI SDK", level: 72, category: "AI" },
   { name: "Claude API / Anthropic SDK", level: 72, category: "AI" },
   { name: "GitHub Copilot / OpenCode", level: 78, category: "AI" },
-  { name: "ML anomaly detection / RAG", level: 60, category: "AI" },
-  { name: "Prompt Engineering", level: 70, category: "AI" },
-
-  // Security & Networking
+  { name: "Entra ID / MSAL / OAuth 2.0", level: 72, category: "security" },
+  { name: "MFA / Fortinet NSE 4", level: 78, category: "security" },
   { name: "Fortinet NSE 4 / FortiOS", level: 78, category: "security" },
-  { name: "VPN / MFA / Networking", level: 74, category: "security" },
-  { name: "Cisco networking", level: 65, category: "security" },
-
-  // Testing & QA
+  { name: "VPN / Cisco Networking", level: 68, category: "security" },
+  { name: "Playwright / Jira Xray", level: 76, category: "testing" },
+  { name: "Artillery / JMeter", level: 65, category: "testing" },
   { name: "TDD / BDD / Gherkin", level: 72, category: "testing" },
   { name: "Unit & integration testing", level: 74, category: "testing" },
-  { name: "Espresso (Android)", level: 60, category: "testing" },
 ];
 
 const categoryKeys = ["all", "frontend", "backend", "Programming Languages", "databases", "devops", "AI", "security", "testing"];

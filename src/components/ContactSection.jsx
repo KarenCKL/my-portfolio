@@ -4,69 +4,13 @@ import {
   Mail,
   MapPin,
   Phone,
-  Send,
   Github,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useToast } from "@/hooks/use-toast";
-import { useState, useRef } from "react";
-import emailjs from "@emailjs/browser";
 import { useLanguage } from "@/context/LanguageContext";
 
 export const ContactSection = () => {
-  const { toast } = useToast();
-  const formRef = useRef(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const { t } = useLanguage();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!formRef.current) return;
-
-    setIsSubmitting(true);
-
-    const formData = new FormData(formRef.current);
-    const name = formData.get("name");
-    const email = formData.get("email");
-
-    try {
-      await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
-
-      await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID,
-        {
-          to_name: name,
-          to_email: email,
-          name: name,
-          email: email,
-          message: formData.get("message"),
-        },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      );
-
-      toast({
-        title: t.contact.toastSuccessTitle,
-        description: t.contact.toastSuccessDesc,
-      });
-
-      formRef.current.reset();
-    } catch (error) {
-      toast({
-        title: t.contact.toastErrorTitle,
-        description: t.contact.toastErrorDesc,
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
   return (
     <section id="contact" className="py-24 px-4 relative bg-secondary/30">
       <div className="container mx-auto max-w-5xl">
@@ -93,7 +37,7 @@ export const ContactSection = () => {
                 <div>
                   <h4 className="font-medium"> {t.contact.email}</h4>
                   <a
-                    href="mailto:hello@gmail.com"
+                    href="mailto:karenckl2015@gmail.com"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     karenckl2015@gmail.com
@@ -107,7 +51,7 @@ export const ContactSection = () => {
                 <div>
                   <h4 className="font-medium"> {t.contact.phone}</h4>
                   <a
-                    href="tel:+11234567890"
+                    href="tel:+16137008957"
                     className="text-muted-foreground hover:text-primary transition-colors"
                   >
                     +1 (613) 700-8957
@@ -143,77 +87,21 @@ export const ContactSection = () => {
             </div>
           </div>
 
-          <div
-            className="bg-card p-8 rounded-lg shadow-xs"
-            onSubmit={handleSubmit}
-          >
-            <h3 className="text-2xl font-semibold mb-6"> {t.contact.formTitle}</h3>
-
-            <form ref={formRef} className="space-y-6">
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {" "}
-                  {t.contact.nameLabel}
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder={t.contact.namePlaceholder}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {" "}
-                  {t.contact.emailLabel}
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary"
-                  placeholder={t.contact.emailPlaceholder}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2"
-                >
-                  {" "}
-                  {t.contact.messageLabel}
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  className="w-full px-4 py-3 rounded-md border border-input bg-background focus:outline-hidden foucs:ring-2 focus:ring-primary resize-none"
-                  placeholder={t.contact.messagePlaceholder}
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className={cn(
-                  "cosmic-button w-full flex items-center justify-center gap-2"
-                )}
-              >
-                {isSubmitting ? t.contact.sending : t.contact.send}
-                <Send size={16} />
-              </button>
-            </form>
+          <div className="bg-card p-8 rounded-lg shadow-xs border border-border flex min-h-72 flex-col items-center justify-center text-center">
+            <div className="mb-5 rounded-full bg-primary/10 p-4">
+              <Mail className="h-8 w-8 text-primary" aria-hidden="true" />
+            </div>
+            <h3 className="text-2xl font-semibold mb-3">{t.contact.formTitle}</h3>
+            <p className="text-muted-foreground mb-6 max-w-sm">
+              {t.contact.emailAppDescription}
+            </p>
+            <a
+              href="mailto:karenckl2015@gmail.com"
+              className="cosmic-button inline-flex items-center justify-center gap-2"
+            >
+              <Mail size={16} aria-hidden="true" />
+              {t.contact.composeEmail}
+            </a>
           </div>
         </div>
       </div>
